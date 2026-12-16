@@ -99,3 +99,16 @@ INNER JOIN ouvrage o
 GROUP BY c.id_categorie, c.libelle
 HAVING SUM(o.nb_exemplaires) >= 5
 ORDER BY total_exemplaires DESC;
+
+
+
+SELECT email,COUNt(*)
+FROM adherent
+GROUP BY email
+HAVING COUNT(*) >1;
+
+
+SELECT email,COUNt(*)
+FROM ouvrage
+GROUP BY isbn
+HAVING COUNT(*) >1;
