@@ -1,79 +1,78 @@
-ROLLBACK;
-
 BEGIN;
-
-TRUNCATE TABLE pret, ouvrage_categorie, categorie, ouvrage, adherent
-RESTART IDENTITY;
 
 INSERT INTO adherent (nom, prenom, email, telephone)
 VALUES
-('Alaoui', 'Yassine', 'yassine@outlook.com', '0610123634'),
-('Benali', 'Sara', 'sara@gmail.com', '0622336569'),
-('Amrani', 'Omar', 'omar@gmail.com', '0675126340'),
-('Idrissi', 'Salma', 'salma@gmail.com', '0656983214'),
-('Bennani', 'Hamza', 'hamza@outlook.com', '0677252541'),
-('El Fassi', 'Imane', 'imane@gmail.com', '0615161718'),
-('Tazi', 'Adam', 'adam@outlook.com', '0698541236'),
-('Mansouri', 'Aya', 'aya@gmail.com', '0647452136'),
-('dasere', 'Mehdi', 'mehdi@outlook.com', '0616185245'),
-('ahmed', 'slimane', 'lina@gmail.com', '0621022055');
-
+('Alaoui', 'Yassine', 'yassine@example.com', '0600000001'),
+('Benali', 'Sara', 'sara@example.com', '0600000002'),
+('Amrani', 'Omar', 'omar@example.com', '0600000003'),
+('Idrissi', 'Salma', 'salma@example.com', '0600000004'),
+('Bennani', 'Adam', 'adam@example.com', '0600000005'),
+('Tazi', 'Imane', 'imane@example.com', '0600000006'),
+('Fassi', 'Hamza', 'hamza@example.com', '0600000007'),
+('Rami', 'Aya', 'aya@example.com', '0600000008'),
+('Naciri', 'Mehdi', 'mehdi@example.com', '0600000009'),
+('Ziani', 'Lina', 'lina@example.com', '0600000010');
 
 INSERT INTO ouvrage
 (titre, auteur, isbn, annee_publication, nb_exemplaires)
 VALUES
-('Le Petit Prince', 'Antoine de Saint-Exupéry', '9782070612758', 1943, 5),
-('1984', 'George Orwell', '9780451524935', 1949, 4),
-('L''Étranger', 'Albert Camus', '9782070360024', 1942, 3),
-('Les Misérables', 'Victor Hugo', '9782253096344', 1862, 6),
-('Candide', 'Voltaire', '9782070411872', 1759, 2),
-('Germinal', 'Émile Zola', '9782253004226', 1885, 4),
-('Madame Bovary', 'Gustave Flaubert', '9782253004868', 1857, 3),
-('Notre-Dame de Paris', 'Victor Hugo', '9782253096337', 1831, 5),
-('Le Rouge et le Noir', 'Stendhal', '9782253006084', 1830, 2),
-('Bel-Ami', 'Guy de Maupassant', '9782253004240', 1885, 4),
-('La Peste', 'Albert Camus', '9782070360420', 1947, 3),
-('Les Fleurs du mal', 'Charles Baudelaire', '9782253007104', 1857, 2),
-('Hamlet', 'William Shakespeare', '9780141396507', 1603, 5),
-('Don Quichotte', 'Miguel de Cervantes', '9782070416679', 1605, 3),
-('Le Père Goriot', 'Honoré de Balzac', '9782253008514', 1835, 4),
-('Voyage au centre de la Terre', 'Jules Verne', '9782253006329', 1864, 6),
-('Vingt mille lieues sous les mers', 'Jules Verne', '9782253006374', 1870, 5),
-('Robinson Crusoé', 'Daniel Defoe', '9782253012542', 1719, 3),
-('Oliver Twist', 'Charles Dickens', '9780141439747', 1838, 4),
-('Le Tour du monde en 80 jours', 'Jules Verne', '9782253006299', 1872, 5);
+('Le Petit Prince', 'Saint-Exupery', 'TEST001', 1943, 5),
+('Les Miserables', 'Victor Hugo', 'TEST002', 1862, 4),
+('Germinal', 'Emile Zola', 'TEST003', 1885, 3),
+('L Etranger', 'Albert Camus', 'TEST004', 1942, 5),
+('La Peste', 'Albert Camus', 'TEST005', 1947, 3),
+('Candide', 'Voltaire', 'TEST006', 1759, 4),
+('Notre-Dame de Paris', 'Victor Hugo', 'TEST007', 1831, 3),
+('Le Cid', 'Pierre Corneille', 'TEST008', 1637, 2),
+('Tartuffe', 'Moliere', 'TEST009', 1669, 4),
+('Le Malade imaginaire', 'Moliere', 'TEST010', 1673, 3),
+('Madame Bovary', 'Gustave Flaubert', 'TEST011', 1857, 2),
+('Bel-Ami', 'Guy de Maupassant', 'TEST012', 1885, 3),
+('Le Horla', 'Guy de Maupassant', 'TEST013', 1887, 4),
+('Antigone', 'Jean Anouilh', 'TEST014', 1944, 5),
+('La Boite a merveilles', 'Ahmed Sefrioui', 'TEST015', 1954, 6),
+('1984', 'George Orwell', 'TEST016', 1949, 3),
+('L Alchimiste', 'Paulo Coelho', 'TEST017', 1988, 4),
+('Les Fleurs du mal', 'Charles Baudelaire', 'TEST018', 1857, 2),
+('SQL pour debutants', 'Auteur fictif', 'TEST019', 2024, 5),
+('Apprendre Python', 'Auteur fictif', 'TEST020', 2025, 4);
 
+INSERT INTO categorie (libelle, description)
+VALUES
+('Roman', 'Romans et litterature'),
+('Theatre', 'Pieces de theatre'),
+('Informatique', 'Programmation et bases de donnees'),
+('Poesie', 'Recueils de poemes'),
+('Classique', 'Ouvrages classiques');
+
+INSERT INTO ouvrage_categorie
+(id_ouvrage, id_categorie)
+VALUES
+(1,1), (1,5), (2,1), (2,5),
+(3,1), (4,1), (5,1), (6,5),
+(7,1), (8,2), (9,2), (10,2),
+(11,1), (12,1), (13,1), (14,2),
+(15,1), (16,1), (17,1), (18,4),
+(19,3), (20,3);
 
 INSERT INTO pret
-(date_sortie, date_retour_prevue, date_retour_reelle, id_adherent, id_ouvrage)
+(id_adherent, id_ouvrage, date_sortie,
+ date_retour_prevue, date_retour_reelle)
 VALUES
-(CURRENT_DATE - 30, CURRENT_DATE - 15, NULL, 1, 1),
-(CURRENT_DATE - 25, CURRENT_DATE - 10, NULL, 2, 2),
-(CURRENT_DATE - 20, CURRENT_DATE - 5, NULL, 3, 3),
-
-(CURRENT_DATE - 20, CURRENT_DATE - 5, CURRENT_DATE - 8, 4, 4),
-(CURRENT_DATE - 18, CURRENT_DATE - 3, CURRENT_DATE - 3, 5, 5),
-(CURRENT_DATE - 15, CURRENT_DATE - 2, CURRENT_DATE - 4, 6, 6),
-(CURRENT_DATE - 12, CURRENT_DATE - 2, CURRENT_DATE - 5, 7, 7),
-
-(CURRENT_DATE - 30, CURRENT_DATE - 15, CURRENT_DATE - 10, 8, 8),
-(CURRENT_DATE - 25, CURRENT_DATE - 10, CURRENT_DATE - 2, 9, 9),
-
-(CURRENT_DATE - 5, CURRENT_DATE + 10, NULL, 10, 10),
-(CURRENT_DATE - 4, CURRENT_DATE + 11, NULL, 1, 11),
-(CURRENT_DATE - 3, CURRENT_DATE + 12, NULL, 2, 12),
-(CURRENT_DATE - 2, CURRENT_DATE + 13, NULL, 3, 13),
-(CURRENT_DATE - 1, CURRENT_DATE + 14, NULL, 4, 14),
-(CURRENT_DATE, CURRENT_DATE + 15, NULL, 5, 15);
+(1,1,'2026-12-01','2026-12-15',NULL),
+(2,2,'2026-12-02','2026-12-16',NULL),
+(3,3,'2026-12-03','2026-12-17',NULL),
+(4,4,'2026-12-04','2026-12-18',NULL),
+(5,5,'2026-12-05','2026-12-19',NULL),
+(6,6,'2026-12-01','2026-12-15','2026-12-10'),
+(7,7,'2026-12-02','2026-12-16','2026-12-12'),
+(8,8,'2026-12-03','2026-12-17',NULL),
+(9,9,'2026-12-04','2026-12-18',NULL),
+(10,10,'2026-12-05','2026-12-19',NULL),
+(1,11,'2026-11-01','2026-11-15',NULL),
+(2,12,'2026-11-02','2026-11-16',NULL),
+(3,13,'2026-11-03','2026-11-17','2026-11-12'),
+(4,14,'2026-11-04','2026-11-18',NULL),
+(5,15,'2026-11-05','2026-11-19',NULL);
 
 COMMIT;
-
----SELECT * FROM adherent;
----SELECT * FROM ouvrage;
----SELECT * FROM pret;
-
-
-SELECT
-    (SELECT COUNT(*) FROM adherent) AS adherents,
-    (SELECT COUNT(*) FROM ouvrage) AS ouvrages,
-    (SELECT COUNT(*) FROM pret) AS prets;
