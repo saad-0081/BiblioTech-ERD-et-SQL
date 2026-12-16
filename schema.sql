@@ -1,4 +1,4 @@
-CREATE DATABASE mediatheque;
+---CREATE DATABASE mediatheque;
 
 CREATE TABLE adherent (
     id_adherent INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
