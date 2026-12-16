@@ -9,7 +9,7 @@ INSERT INTO adherent (nom, prenom, email, telephone)
 VALUES
 ('Alaoui', 'Yassine', 'yassine@outlook.com', '0610123634'),
 ('Benali', 'Sara', 'sara@gmail.com', '0622336569'),
-('Amrani', 'Omar', 'omar@gmail.com', '067512634020'),
+('Amrani', 'Omar', 'omar@gmail.com', '0675126340'),
 ('Idrissi', 'Salma', 'salma@gmail.com', '0656983214'),
 ('Bennani', 'Hamza', 'hamza@outlook.com', '0677252541'),
 ('El Fassi', 'Imane', 'imane@gmail.com', '0615161718'),
@@ -47,25 +47,50 @@ VALUES
 INSERT INTO pret
 (date_sortie, date_retour_prevue, date_retour_reelle, id_adherent, id_ouvrage)
 VALUES
-('2026-12-01', '2026-12-15', '2026-12-12', 1, 1),
-('2026-12-02', '2026-12-16', '2026-12-15', 2, 2),
-('2026-12-03', '2026-12-17', NULL, 3, 3),
-('2026-12-04', '2026-12-18', '2026-12-10', 4, 4),
-('2026-12-05', '2026-12-19', NULL, 5, 5),
-('2026-12-06', '2026-12-20', '2026-12-12', 6, 6),
-('2026-12-07', '2026-12-21', NULL, 7, 7),
-('2026-12-08', '2026-12-22', '2026-12-14', 8, 8),
-('2026-12-09', '2026-12-23', NULL, 9, 9),
-('2026-12-10', '2026-12-24', '2026-12-14', 10, 10),
-('2026-12-11', '2026-12-25', NULL, 1, 11),
-('2026-12-12', '2026-12-26', '2026-12-15', 2, 12),
-('2026-12-13', '2026-12-27', NULL, 3, 13),
-('2026-12-14', '2026-12-28', NULL, 4, 14),
-('2026-12-15', '2026-12-29', NULL, 5, 15);
+(CURRENT_DATE - 30, CURRENT_DATE - 15, NULL, 1, 1),
+(CURRENT_DATE - 25, CURRENT_DATE - 10, NULL, 2, 2),
+(CURRENT_DATE - 20, CURRENT_DATE - 5, NULL, 3, 3),
+
+(CURRENT_DATE - 20, CURRENT_DATE - 5, CURRENT_DATE - 8, 4, 4),
+(CURRENT_DATE - 18, CURRENT_DATE - 3, CURRENT_DATE - 3, 5, 5),
+(CURRENT_DATE - 15, CURRENT_DATE - 2, CURRENT_DATE - 4, 6, 6),
+(CURRENT_DATE - 12, CURRENT_DATE - 2, CURRENT_DATE - 5, 7, 7),
+
+(CURRENT_DATE - 30, CURRENT_DATE - 15, CURRENT_DATE - 10, 8, 8),
+(CURRENT_DATE - 25, CURRENT_DATE - 10, CURRENT_DATE - 2, 9, 9),
+
+(CURRENT_DATE - 5, CURRENT_DATE + 10, NULL, 10, 10),
+(CURRENT_DATE - 4, CURRENT_DATE + 11, NULL, 1, 11),
+(CURRENT_DATE - 3, CURRENT_DATE + 12, NULL, 2, 12),
+(CURRENT_DATE - 2, CURRENT_DATE + 13, NULL, 3, 13),
+(CURRENT_DATE - 1, CURRENT_DATE + 14, NULL, 4, 14),
+(CURRENT_DATE, CURRENT_DATE + 15, NULL, 5, 15);
 
 COMMIT;
+
+---SELECT * FROM adherent;
+---SELECT * FROM ouvrage;
+---SELECT * FROM pret;
 
 SELECT
     (SELECT COUNT(*) FROM adherent) AS adherents,
     (SELECT COUNT(*) FROM ouvrage) AS ouvrages,
     (SELECT COUNT(*) FROM pret) AS prets;
+/*SELECT * FROM pret
+WHERE date_retour_reelle IS NULL
+AND date_retour_prevue < CURRENT_DATE;
+*/
+/*SELECT * FROM pret
+WHERE date_retour_reelle IS NOT NULL;
+*/
+/*SELECT *
+FROM ouvrage
+WHERE id_ouvrage NOT IN (
+    SELECT id_ouvrage FROM pret
+);
+*/
+/*SELECT *
+FROM pret
+WHERE date_retour_reelle > date_retour_prevue;
+*/
+
