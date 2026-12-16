@@ -93,4 +93,28 @@ WHERE id_ouvrage NOT IN (
 FROM pret
 WHERE date_retour_reelle > date_retour_prevue;
 */
+/*SELECT p.*
+FROM pret p
+LEFT JOIN adherent a
+ON p.id_adherent = a.id_adherent
+WHERE a.id_adherent IS NULL;
+*/
 
+/*SELECT p.*
+FROM pret p
+LEFT JOIN ouvrage o
+ON p.id_ouvrage = o.id_ouvrage
+WHERE o.id_ouvrage IS NULL;
+*/
+/*SELECT oc.*
+FROM ouvrage_categorie oc
+LEFT JOIN ouvrage o
+ON oc.id_ouvrage = o.id_ouvrage
+WHERE o.id_ouvrage IS NULL;
+*/
+/*SELECT oc.*
+FROM ouvrage_categorie oc
+LEFT JOIN categorie c
+ON oc.id_categorie = c.id_categorie
+WHERE c.id_categorie IS NULL;
+*/
